@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Local Events Calendar</title>
+
+
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.css" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Local Events Calendar</h1>
+    <p class="subtitle">Discover and manage local events</p>
+  </header>
+
+  <main class="container">
+    <div id="calendar"></div>
+    <div class="sidebar">
+      <button id="new-event-btn" class="primary">Create Event</button>
+      <h3>Filters</h3>
+      <input id="filter-location" placeholder="Filter by location" />
+      <button id="apply-filter">Apply</button>
+      <button id="clear-filter">Clear</button>
+    </div>
+  </main>
+
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content animate-in">
+      <button class="modal-close" id="modal-close">×</button>
+      <h2 id="modal-title">Create Event</h2>
+      <form id="event-form">
+        <label>Title <input id="title" required /></label>
+        <label>Description <textarea id="description"></textarea></label>
+        <label>Start <input id="start" type="datetime-local" required /></label>
+        <label>End <input id="end" type="datetime-local" required /></label>
+        <label>Location <input id="location" /></label>
+        <div class="modal-actions">
+          <button type="submit" class="primary">Save</button>
+          <button type="button" id="delete-event" class="danger hidden">Delete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
